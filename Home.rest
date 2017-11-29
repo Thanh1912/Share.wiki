@@ -1,0 +1,16 @@
+  function toDataURL(url, callback) {
+            var xhr = new XMLHttpRequest();
+            xhr.onload = function() {
+                var reader = new FileReader();
+                reader.onloadend = function() {
+                    callback(reader.result);
+                }
+                reader.readAsDataURL(xhr.response);
+            };
+            xhr.open('GET', url);
+            xhr.responseType = 'blob';
+            xhr.send();
+    }
+        toDataURL('https://zmp3-photo.zadn.vn/thumb/240_240/covers/8/d/8d2eb54d5bc19763317dd1ee490edeb1_1463039216.jpg', function(dataUrl) {
+            console.log('RESULT:', dataUrl)
+        })``
